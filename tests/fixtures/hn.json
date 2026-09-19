@@ -1,0 +1,32 @@
+{
+  "hits": [
+    {
+      "title": "Ask: how do you keep long agent sessions from drifting?",
+      "url": null,
+      "objectID": "90000001",
+      "points": 127,
+      "created_at": "2026-01-15T01:12:00Z"
+    },
+    {
+      "title": "An external write-up about evaluation harnesses",
+      "url": "https://blog.example.com/eval-harness",
+      "objectID": "90000002",
+      "points": 64,
+      "created_at": "2026-01-14T18:00:00Z"
+    },
+    {
+      "title": "Too few points",
+      "url": "https://blog.example.com/meh",
+      "objectID": "90000003",
+      "points": 3,
+      "created_at": "2026-01-15T00:00:00Z"
+    },
+    {
+      "title": "Old but popular",
+      "url": "https://blog.example.com/old",
+      "objectID": "90000004",
+      "points": 500,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  ]
+}

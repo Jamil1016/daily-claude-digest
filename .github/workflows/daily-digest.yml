@@ -1,0 +1,67 @@
+name: daily-digest
+
+on:
+  schedule:
+    - cron: "0 5 * * *"   # 05:00 UTC = 13:00 Asia/Manila
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Compose only, do not send"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GMAIL_TOKEN_JSON: ${{ secrets.GMAIL_TOKEN_JSON }}
+      DIGEST_RECIPIENT: ${{ secrets.DIGEST_RECIPIENT }}
+      ANTHROPIC_ADMIN_KEY: ${{ secrets.ANTHROPIC_ADMIN_KEY }}   # optional
+      DIGEST_GITHUB_REPOS: ${{ vars.DIGEST_GITHUB_REPOS }}     # optional
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check required secrets
+        id: check
+        run: |
+          missing=""
+          [ -n "$ANTHROPIC_API_KEY" ] || missing="$missing ANTHROPIC_API_KEY"
+          [ -n "$GMAIL_TOKEN_JSON" ]  || missing="$missing GMAIL_TOKEN_JSON"
+          [ -n "$DIGEST_RECIPIENT" ]  || missing="$missing DIGEST_RECIPIENT"
+          if [ -n "$missing" ]; then
+            echo "Secrets not configured, skipping. Missing:$missing"
+            echo "::notice::Secrets not configured, skipping. Missing:$missing"
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.configured == 'true'
+
+      - uses: actions/setup-python@v5
+        if: steps.check.outputs.configured == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        if: steps.check.outputs.configured == 'true'
+        run: pip install .
+
+      - name: Run digest
+        if: steps.check.outputs.configured == 'true'
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python -m daily_digest --dry-run --save digest.html
+          else
+            python -m daily_digest --send --save digest.html
+          fi

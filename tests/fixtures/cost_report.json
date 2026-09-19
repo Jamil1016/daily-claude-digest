@@ -1,0 +1,36 @@
+{
+  "data": [
+    {
+      "starting_at": "2026-01-14T00:00:00Z",
+      "ending_at": "2026-01-15T00:00:00Z",
+      "results": [
+        {
+          "amount": "123.78912",
+          "context_window": null,
+          "cost_type": null,
+          "currency": "USD",
+          "description": null,
+          "inference_geo": null,
+          "model": null,
+          "service_tier": null,
+          "token_type": null,
+          "workspace_id": null
+        },
+        {
+          "amount": "218.5",
+          "context_window": null,
+          "cost_type": null,
+          "currency": "USD",
+          "description": null,
+          "inference_geo": null,
+          "model": null,
+          "service_tier": null,
+          "token_type": null,
+          "workspace_id": null
+        }
+      ]
+    }
+  ],
+  "has_more": false,
+  "next_page": null
+}

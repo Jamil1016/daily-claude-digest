@@ -1,0 +1,135 @@
+# Pool of Claude tips. One is shown per day, chosen by date rotation
+# (daily_digest/compose.py: pick_tip), so a tip does not repeat until the pool wraps.
+# Tips are rendered verbatim by code; they do not pass through the model.
+# Every tip must cite a real, specific source URL.
+
+# === Official: Anthropic docs / engineering blog ===
+
+- id: prompt-caching-cache-control
+  title: "Cache prompts that exceed 1024 tokens"
+  body: |
+    Claude's prompt cache works on prompt prefixes 1024+ tokens long.
+    Mark your system prompt with `cache_control: { type: "ephemeral" }`
+    and Anthropic charges 0.1× input price for cache hits (90% discount)
+    while output tokens cost the same. Best for repeated calls with
+    the same system prompt.
+  source: https://docs.claude.com/en/docs/build-with-claude/prompt-caching
+  category: api
+  visual:
+    type: link  # docs page has good diagrams; embed as a link card
+
+- id: extended-thinking-toggle
+  title: "Use extended thinking for hard reasoning, skip for chat"
+  body: |
+    Claude 4.x supports extended thinking — the model thinks before
+    responding. Toggle on for math, code review, planning. Toggle off
+    for casual chat — thinking burns tokens with no benefit there.
+    `thinking: { type: "enabled", budget_tokens: 16000 }` in the
+    Messages API.
+  source: https://docs.claude.com/en/docs/build-with-claude/extended-thinking
+  category: api
+
+- id: claude-code-skills-system
+  title: "Build a skill for any task you do more than twice"
+  body: |
+    Claude Code's Skills are reusable prompt+tool packages. If you find
+    yourself writing the same prompt structure twice (debugging, code
+    review, migration), make it a skill. Skills can be invoked with
+    `/<skill-name>` and stay loaded.
+  source: https://code.claude.com/docs/en/skills
+  category: claude_code
+
+- id: agent-tool-parallelism
+  title: "Run independent searches in parallel via the Agent tool"
+  body: |
+    When Claude Code spawns a subagent (e.g. Explore, Plan), you can
+    give it 2+ independent tasks at once and they run concurrently.
+    Use this when you need to gather info from N unrelated places —
+    saves you 60-80% of the wall-clock time.
+  source: https://code.claude.com/docs/en/sub-agents
+  category: claude_code
+
+- id: claude-code-hooks
+  title: "Use hooks to automate things Claude can't decide on its own"
+  body: |
+    settings.json hooks fire on events (Stop, PreToolUse, PostToolUse,
+    UserPromptSubmit). Use them for "always do X after a commit" or
+    "block this command pattern." The harness runs them, not Claude —
+    so they're deterministic.
+  source: https://code.claude.com/docs/en/hooks
+  category: claude_code
+
+- id: file-system-access-skills
+  title: "Skills can ship reference files Claude reads on demand"
+  body: |
+    A skill folder can include reference docs, examples, schemas.
+    Claude only reads them when relevant, keeping context small.
+    Great for project-specific conventions you don't want in the
+    main system prompt.
+  source: https://code.claude.com/docs/en/skills
+  category: claude_code
+
+- id: prompt-caching-multi-block
+  title: "Multiple cache breakpoints for layered prompts"
+  body: |
+    You can mark up to 4 cache_control blocks in a single message —
+    e.g., one for the system prompt (always cache), one for tool
+    definitions (cache when stable), one for the latest user turn
+    (no cache). Layered caching pays off when only the last layer
+    changes between calls.
+  source: https://docs.claude.com/en/docs/build-with-claude/prompt-caching
+  category: api
+
+- id: tool-use-streaming
+  title: "Stream tool calls to start work earlier"
+  body: |
+    With streaming + tool use, your client can start executing the
+    tool call as soon as the model emits the tool_use block — even
+    before the full response finishes. Cuts latency for multi-tool
+    workflows.
+  source: https://docs.claude.com/en/api/messages-streaming
+  category: api
+
+- id: routines-github-trigger
+  title: "Routines on PR open = free PR review for every push"
+  body: |
+    Configure a Claude Code Routine with a GitHub trigger on
+    `pull_request: opened`. Routine reads the diff, posts a review
+    comment. ~1 routine slot per PR. Your repos go from no review
+    to opinionated review at zero ongoing cost.
+  source: https://code.claude.com/docs/en/routines
+  category: routines
+
+- id: routines-api-trigger
+  title: "Wire routines into your own apps via API trigger"
+  body: |
+    Each routine gets a webhook URL. POST to it from any app to
+    trigger a run on demand. Lets you embed Claude inside your
+    portal/CLI/etc. without managing API keys + retries yourself —
+    Anthropic's infra handles the queue.
+  source: https://code.claude.com/docs/en/routines
+  category: routines
+
+# === Community ===
+
+- id: community-mcp-server-pattern
+  title: "MCP servers for any service you query 5+ times a week"
+  body: |
+    The Model Context Protocol lets you wrap any service (DB, API,
+    custom CLI) as a Claude-callable tool. Community pattern: one
+    MCP server per service, even tiny ones. Keeps your context
+    clean and gives Claude composable tools.
+  source: https://modelcontextprotocol.io
+  category: claude_code
+  provenance: community  # surfaced repeatedly in r/ClaudeAI
+
+# Add new tips here. Keep total count moderate — too many never get used.
+# Format reminder:
+#   id: kebab-case-id-stable-across-runs
+#   title: "Short, action-oriented"
+#   body: |
+#     Multi-line plain text. ~3-4 sentences max.
+#   source: <canonical URL>
+#   category: api | claude_code | routines | general
+#   visual: { type: image | gif | link, url: ... }   # optional
+#   provenance: official | community     # default: official

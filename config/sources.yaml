@@ -1,0 +1,103 @@
+# Sources for the Daily Claude Digest.
+#
+# Each source has: id, name, url, kind, section. Optional: max_items, enabled,
+# min_score / min_points (community), keyword (rss: keep only matching entries).
+#
+# kind       implemented in daily_digest/fetch.py
+#   rss          RSS 2.0 or Atom feed. Entries carry dates, so the 24h filter is exact.
+#   html_page    Article links scraped from a listing page. Links with no readable date
+#                are skipped unless keep_undated: true. Optional link_prefix.
+#   reddit_api   Reddit listing .json
+#   hn_algolia   Hacker News search API
+#
+# section is one of: whats_new, community, things_to_know, newsletters
+# A source that fails or returns nothing contributes nothing. A section with no items
+# is not sent to the model and does not appear in the email.
+
+sources:
+  # --- Official ---
+  - id: anthropic_news
+    name: Anthropic News
+    url: https://www.anthropic.com/news
+    kind: html_page
+    link_prefix: https://www.anthropic.com/news/
+    section: whats_new
+
+  - id: anthropic_engineering
+    name: Anthropic Engineering Blog
+    url: https://www.anthropic.com/engineering
+    kind: html_page
+    link_prefix: https://www.anthropic.com/engineering/
+    section: whats_new
+
+  - id: claude_code_releases
+    name: Claude Code releases
+    url: https://github.com/anthropics/claude-code/releases.atom
+    kind: rss
+    section: whats_new
+    max_items: 3
+
+  - id: claude_status
+    name: Claude Status
+    url: https://status.claude.com/history.rss
+    kind: rss
+    section: things_to_know
+
+  # --- Tech press ---
+  - id: techcrunch_anthropic
+    name: TechCrunch (Anthropic tag)
+    url: https://techcrunch.com/tag/anthropic/feed/
+    kind: rss
+    section: whats_new
+
+  - id: arstechnica_ai
+    name: Ars Technica AI
+    url: https://arstechnica.com/ai/feed/
+    kind: rss
+    section: whats_new
+    keyword: claude
+
+  - id: theverge_ai
+    name: The Verge AI
+    url: https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
+    kind: rss
+    section: whats_new
+    keyword: anthropic
+
+  # --- Community ---
+  - id: reddit_claudeai_top_day
+    name: r/ClaudeAI top of day
+    # The Atom feed is used because Reddit answers 403 to unauthenticated .json requests
+    # from many networks. `kind: reddit_api` with top.json?t=day and min_score also works
+    # where Reddit allows it.
+    url: https://www.reddit.com/r/ClaudeAI/top/.rss?t=day
+    kind: rss
+    section: community
+    max_items: 3
+
+  - id: hn_claude_recent
+    name: Hacker News
+    url: https://hn.algolia.com/api/v1/search_by_date?query=Claude&tags=story&numericFilters=points%3E25
+    kind: hn_algolia
+    section: community
+    min_points: 25
+    max_items: 3
+
+  # --- Newsletters ---
+  - id: bens_bites
+    name: Ben's Bites
+    url: https://www.bensbites.com/feed
+    kind: rss
+    section: newsletters
+    max_items: 2
+
+# Git history ("wins" section). Collected by daily_digest/git_history.py.
+# Override with DIGEST_GITHUB_REPOS / DIGEST_LOCAL_REPOS (comma separated).
+git:
+  hours: 24
+  github_repos:          # owner/name, read through the GitHub REST API
+    - Jamil1016/daily-claude-digest
+  local_paths: []        # local checkouts, read with `git log`
+
+# API usage section: no config here. It is enabled by setting ANTHROPIC_ADMIN_KEY.
+# See daily_digest/usage.py (experimental).

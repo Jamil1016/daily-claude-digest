@@ -1,0 +1,31 @@
+[
+  {
+    "sha": "3f9c2ab0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6",
+    "html_url": "https://git.example.com/example-org/sample-repo/commit/3f9c2ab0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6",
+    "commit": {
+      "message": "Add retry with backoff to the feed fetcher\n\nLonger body text.",
+      "author": {
+        "name": "Example Author",
+        "email": "author@example.com",
+        "date": "2026-01-14T13:02:00Z"
+      }
+    }
+  },
+  {
+    "sha": "a81d7e0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f",
+    "html_url": "https://git.example.com/example-org/sample-repo/commit/a81d7e0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f",
+    "commit": {
+      "message": "Fix off-by-one in the recency window",
+      "author": {
+        "name": "Example Author",
+        "email": "author@example.com",
+        "date": "2026-01-14T17:45:00Z"
+      }
+    }
+  },
+  {
+    "sha": null,
+    "html_url": null,
+    "commit": {}
+  }
+]

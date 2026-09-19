@@ -1,0 +1,72 @@
+{
+  "data": [
+    {
+      "starting_at": "2026-01-14T00:00:00Z",
+      "ending_at": "2026-01-15T00:00:00Z",
+      "results": [
+        {
+          "account_id": null,
+          "api_key_id": null,
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 100,
+            "ephemeral_5m_input_tokens": 300
+          },
+          "cache_read_input_tokens": 200,
+          "context_window": null,
+          "inference_geo": null,
+          "model": "example-model-large",
+          "output_tokens": 500,
+          "server_tool_use": {
+            "web_search_requests": 0
+          },
+          "service_account_id": null,
+          "service_tier": null,
+          "uncached_input_tokens": 1500,
+          "workspace_id": null
+        },
+        {
+          "account_id": null,
+          "api_key_id": null,
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_read_input_tokens": 0,
+          "context_window": null,
+          "inference_geo": null,
+          "model": "example-model-small",
+          "output_tokens": 250,
+          "server_tool_use": {
+            "web_search_requests": 0
+          },
+          "service_account_id": null,
+          "service_tier": null,
+          "uncached_input_tokens": 1000,
+          "workspace_id": null
+        },
+        {
+          "account_id": null,
+          "api_key_id": null,
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_read_input_tokens": 50,
+          "context_window": null,
+          "inference_geo": null,
+          "model": "example-model-large",
+          "output_tokens": 100,
+          "server_tool_use": {
+            "web_search_requests": 0
+          },
+          "service_account_id": null,
+          "service_tier": null,
+          "uncached_input_tokens": 500,
+          "workspace_id": null
+        }
+      ]
+    }
+  ],
+  "has_more": false,
+  "next_page": null
+}

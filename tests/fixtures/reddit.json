@@ -1,0 +1,36 @@
+{
+  "data": {
+    "children": [
+      {
+        "data": {
+          "title": "Show: a 40-line script that turns meeting notes into tickets",
+          "permalink": "/r/example/comments/abc123/notes_to_tickets/",
+          "score": 312,
+          "selftext": "I validate the JSON against a schema first.",
+          "thumbnail": "self",
+          "created_utc": 1768430460
+        }
+      },
+      {
+        "data": {
+          "title": "Low effort meme",
+          "permalink": "/r/example/comments/abc124/meme/",
+          "score": 12,
+          "selftext": "",
+          "thumbnail": "https://img.example.com/t.png",
+          "created_utc": 1768430460
+        }
+      },
+      {
+        "data": {
+          "title": "Popular but from last week",
+          "permalink": "/r/example/comments/abc001/old/",
+          "score": 900,
+          "selftext": "",
+          "thumbnail": "",
+          "created_utc": 1767830400
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "_comment": "Dummy content for the offline demo. Every item is made up and every URL is on example.com.",
+  "date": "2026-01-15",
+  "sections": {
+    "whats_new": [
+      {
+        "title": "Example Labs releases version 2 of its assistant API",
+        "url": "https://news.example.com/2026/01/assistant-api-v2",
+        "summary": "The new API version adds streaming tool results, a larger context window and a batch endpoint priced at half the standard rate.",
+        "image_url": null,
+        "published_at": "2026-01-14T16:30:00+00:00",
+        "source_id": "example_news",
+        "source_name": "Example News"
+      },
+      {
+        "title": "Coding assistant CLI adds a plan-review mode",
+        "url": "https://news.example.com/2026/01/cli-plan-review",
+        "summary": "Release 3.4 of the command line tool can now show a step-by-step plan and wait for approval before it edits any files.",
+        "image_url": null,
+        "published_at": "2026-01-14T20:05:00+00:00",
+        "source_id": "example_changelog",
+        "source_name": "Example Changelog"
+      },
+      {
+        "title": "Survey: a third of support teams now draft replies with a language model",
+        "url": "https://press.example.com/ai/support-survey",
+        "summary": "A vendor-neutral survey of 1,200 support teams found that 34 percent use a model to draft first responses, up from 19 percent a year earlier.",
+        "image_url": null,
+        "published_at": "2026-01-15T02:10:00+00:00",
+        "source_id": "example_press",
+        "source_name": "Example Press"
+      }
+    ],
+    "community": [
+      {
+        "title": "Show: a 40-line script that turns meeting notes into tickets",
+        "url": "https://forum.example.com/t/notes-to-tickets/4821",
+        "summary": "I pipe the transcript through a prompt that returns JSON, validate it against a schema, then create the tickets. The validation step caught more bad output than I expected.",
+        "image_url": null,
+        "published_at": "2026-01-14T22:41:00+00:00",
+        "score": 312,
+        "source_id": "example_forum",
+        "source_name": "Example Forum"
+      },
+      {
+        "title": "Ask: how do you keep long agent sessions from drifting?",
+        "url": "https://forum.example.com/t/long-session-drift/4830",
+        "summary": "Top answer: write the plan to a file, clear the context every hour, and restart from the file.",
+        "image_url": null,
+        "published_at": "2026-01-15T01:12:00+00:00",
+        "score": 127,
+        "source_id": "example_forum",
+        "source_name": "Example Forum"
+      }
+    ],
+    "things_to_know": [
+      {
+        "title": "Resolved: elevated error rates on the batch endpoint",
+        "url": "https://status.example.com/incidents/2026-01-14-batch",
+        "summary": "Between 09:10 and 09:55 UTC about 4 percent of batch requests returned HTTP 529. A fix was deployed and the incident is closed.",
+        "image_url": null,
+        "published_at": "2026-01-14T10:20:00+00:00",
+        "source_id": "example_status",
+        "source_name": "Example Status"
+      }
+    ],
+    "wins": [
+      {
+        "title": "example-org/sample-repo: Add retry with backoff to the feed fetcher",
+        "url": "https://git.example.com/example-org/sample-repo/commit/3f9c2ab",
+        "summary": "",
+        "image_url": null,
+        "published_at": "2026-01-14T13:02:00+00:00",
+        "source_id": "git:example-org/sample-repo",
+        "source_name": "example-org/sample-repo",
+        "sha": "3f9c2ab"
+      },
+      {
+        "title": "example-org/sample-repo: Fix off-by-one in the recency window",
+        "url": "https://git.example.com/example-org/sample-repo/commit/a81d7e0",
+        "summary": "",
+        "image_url": null,
+        "published_at": "2026-01-14T17:45:00+00:00",
+        "source_id": "git:example-org/sample-repo",
+        "source_name": "example-org/sample-repo",
+        "sha": "a81d7e0"
+      }
+    ]
+  },
+  "usage": {
+    "period_start": "2026-01-14",
+    "models": [
+      {"model": "example-model-large", "input_tokens": 182340, "cache_read_tokens": 1204500, "cache_write_tokens": 96120, "output_tokens": 41870},
+      {"model": "example-model-small", "input_tokens": 54010, "cache_read_tokens": 0, "cache_write_tokens": 0, "output_tokens": 12930}
+    ],
+    "totals": {"input_tokens": 236350, "cache_read_tokens": 1204500, "cache_write_tokens": 96120, "output_tokens": 54800},
+    "cost_usd": 3.42
+  }
+}

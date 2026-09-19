@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Example Press AI</title><link>https://press.example.com/ai</link>
+<item><title>Survey: a third of support teams now draft replies with a language model</title>
+<link>https://press.example.com/ai/support-survey</link>
+<pubDate>Thu, 15 Jan 2026 02:10:00 +0000</pubDate>
+<description><![CDATA[<p>A survey of <b>1,200</b> support teams about the Example assistant.</p>]]></description></item>
+<item><title>Chip maker reports quarterly results</title>
+<link>https://press.example.com/ai/chip-results</link>
+<pubDate>Wed, 14 Jan 2026 21:00:00 +0000</pubDate>
+<description>Revenue rose on data center demand.</description></item>
+<item><title>Last month's roundup of assistant news</title>
+<link>https://press.example.com/ai/december-roundup</link>
+<pubDate>Wed, 31 Dec 2025 09:00:00 +0000</pubDate>
+<description>Everything that happened with the Example assistant in December.</description></item>
+<item><title>Entry with no link</title><pubDate>Thu, 15 Jan 2026 01:00:00 +0000</pubDate></item>
+</channel></rss>

@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local env / secrets — never commit
+.env
+.env.local
+*.pickle
+*_token.json
+gmail_credentials/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build / runtime artifacts
+dist/
+build/
+*.log
+
+# Gmail OAuth files
+gmail_credentials.json
+gmail_token.json
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+out.html
+digest.html
